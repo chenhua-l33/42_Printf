@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:27:18 by chenhli           #+#    #+#             */
-/*   Updated: 2026/11/27 17:52:30 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/11/28 20:16:00 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,22 @@
 /* ************************************************************************** */
 /*INCLUDES*/
 # include <stdarg.h>
+# include <unistd.h>
+# include <stdlib.h>
+# include <stdint.h>
+# include <stdio.h>
 
 /* ************************************************************************** */
-/*HELPER FUNCTIONS*/
+/*PRIMITIVE HELPERS*/
+size_t	ft_strlen(const char *s);
+void	ft_putchar(char c, int *res);
+void	ft_putstr(const char *s, int *res);
+void	ft_putpointer(void *p, int *res);
+void	ft_putnbr(int n, int *res);
+char	*ft_itoa(int n);
+char	*ft_hexa_itoa(unsigned long long n, char *digits);
+void	ft_hexa_lowerstr(unsigned long long n, int *res);
+void	ft_hexa_upperstr(unsigned long long n, int *res);
 
 /* ************************************************************************** */
 /*MAIN FUNCTION*/
