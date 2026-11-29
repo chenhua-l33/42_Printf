@@ -8,8 +8,9 @@ Supported conversion specifiers include `%c %s %p %d %i %u %x %X %%`.
 
 The project is organised as follows:
 - `Makefile` — builds `libftprintf.a`
-- `ft_printf.c` — format-string parser and dispatcher
-- `ft_hexa_itoa.c` / `ft_hexa_itoa_upper.c` — hexadecimal conversion helpers (used by `%x`, `%X`, `%p`)
+- `ft_printf_utils` - primitive helpers to output to terminal using write()
+- `ft_printf.c` — string formatter and main logic
+- `ft_hexa_itoa.c` — hexadecimal conversion helpers (used by `%x`, `%X`, `%p`)
 
 # Instructions
 

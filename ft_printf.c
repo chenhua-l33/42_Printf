@@ -6,11 +6,31 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:20:18 by chenhli           #+#    #+#             */
-/*   Updated: 2026/11/29 13:54:39 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/11/29 17:30:23 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+
+void	ft_format(int *res, char c, va_list *args)
+{
+	if (c == 'c')
+		ft_putchar(va_arg(*args, int), res);
+	else if (c == 's')
+		ft_putstr(va_arg(*args, char *), res);
+	else if (c == 'p')
+		ft_putpointer(va_arg(*args, void *), res);
+	else if (c == 'd' || c == 'i')
+		ft_putnbr(va_arg(*args, int), res);
+	else if (c == 'u')
+		ft_put_unbr(va_arg(*args, unsigned int), res);
+	else if (c == 'x')
+		ft_hexa_lowerstr(va_arg(*args, unsigned int), res);
+	else if (c == 'X')
+		ft_hexa_upperstr(va_arg(*args, unsigned int), res);
+	else if (c == '%')
+		ft_putchar('%', res);
+}
 
 int	ft_printf(const char *format, ...)
 {
@@ -24,25 +44,7 @@ int	ft_printf(const char *format, ...)
 		if (format[i] != '%')
 			ft_putchar(format[i], &res);
 		else
-		{
-			++i;
-			if (format[i] == 'c')
-				ft_putchar(va_arg(args, int), &res);
-			else if (format[i] == 's')
-				ft_putstr(va_arg(args, char *), &res);
-			else if (format[i] == 'p')
-				ft_putpointer(va_arg(args, void *), &res);
-			else if (format[i] == 'd' || format[i] == 'i')
-				ft_putnbr(va_arg(args, int), &res);
-			else if (format[i] == 'u')
-				ft_put_unbr(va_arg(args, unsigned int), &res);
-			else if (format[i] == 'x')
-				ft_hexa_lowerstr(va_arg(args, unsigned int), &res);
-			else if (format[i] == 'X')
-				ft_hexa_upperstr(va_arg(args, unsigned int), &res);
-			else if (format[i] == '%')
-				ft_putchar('%', &res);
-		}
+			ft_format(&res, format[++i], &args);
 		i++;
 	}
 	va_end(args);
