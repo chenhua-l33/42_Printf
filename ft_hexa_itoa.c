@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:29:59 by chenhli           #+#    #+#             */
-/*   Updated: 2026/11/28 20:19:28 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/11/29 13:24:52 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	get_len(unsigned long long n)
 {
-	int (len) = 0;
+	int (len) = 1;
 	while (n >= 16)
 	{
 		n /= 16;
